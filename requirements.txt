@@ -1,0 +1,7 @@
+streamlit
+opencv-python-headless
+cvlib
+setuptools<81
+pillow
+numpy
+
