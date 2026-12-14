@@ -2,22 +2,12 @@ from pathlib import Path
 from collections import Counter
 import cv2
 import cvlib as cv
-import cvlib.utils as cvlib_utils
 import numpy as np
 import streamlit as st
 from PIL import Image
 from cvlib.object_detection import draw_bbox
 
 ROOT = Path(__file__).resolve().parent
-
-# cvlib'in indirme cubugunu Streamlit ekraninda sessiz tut.
-class SessizCubuk:
-    def __init__(self, *args, **kwargs): pass
-    def start(self): return self
-    def update(self, *args, **kwargs): pass
-    def finish(self): pass
-
-cvlib_utils.progressbar.ProgressBar = SessizCubuk
 
 st.set_page_config(page_title="Goruntude Nesne Sayma", page_icon="🔎")
 st.title("Goruntude Nesne Sayma")
