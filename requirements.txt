@@ -4,4 +4,4 @@ cvlib
 setuptools<81
 pillow
 numpy
-
+tensorflow==2.17.1
