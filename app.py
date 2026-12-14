@@ -13,15 +13,12 @@ st.set_page_config(page_title="Goruntude Nesne Sayma", page_icon="🔎")
 st.title("Goruntude Nesne Sayma")
 st.write("YOLO-tiny modeliyle gorseldeki yaygin nesneleri bulur ve sayar.")
 
-ornek = ROOT / "cars.jpeg"
-secim = st.radio("Gorsel kaynagi", ["Ornek gorsel", "Dosya yukle"], horizontal=True)
-if secim == "Ornek gorsel":
-    image = Image.open(ornek).convert("RGB")
-else:
-    yuklenen = st.file_uploader("JPG veya PNG gorseli", type=["jpg", "jpeg", "png"])
-    image = Image.open(yuklenen).convert("RGB") if yuklenen else None
+yuklenen = st.file_uploader("JPG veya PNG gorseli yukle", type=["jpg", "jpeg", "png"])
+image = Image.open(yuklenen).convert("RGB") if yuklenen else None
+if image is None:
+    st.info("Baslamak icin bir gorsel yukle.")
 
-if image:
+if image is not None:
     st.image(image, caption="Analiz edilecek gorsel", use_container_width=True)
     if st.button("Nesneleri bul", type="primary"):
         with st.spinner("Nesne algilama modeli ilk kullanimda indirilebilir..."):
